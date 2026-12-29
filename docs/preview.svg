@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-label="mcp-redact reversible local redaction flow">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="vaultGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#132238"/>
+      <stop offset="100%" stop-color="#0E1726"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#58A6FF"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#3FB950"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="0.5" y="0.5" width="959" height="459" rx="14" fill="url(#bgGrad)" stroke="#30363D" stroke-width="1"/>
+
+  <!-- Header Bar -->
+  <line x1="1" y1="56" x2="959" y2="56" stroke="#21262D" stroke-width="1"/>
+  <circle cx="26" cy="28" r="5.5" fill="#FF5F56"/>
+  <circle cx="44" cy="28" r="5.5" fill="#FFBD2E"/>
+  <circle cx="62" cy="28" r="5.5" fill="#27C93F"/>
+  <text x="82" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#F0F6FC">mcp-redact</text>
+  <text x="176" y="33" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8B949E">Reversible Local PII &amp; Secret Vault</text>
+
+  <!-- Header Badge -->
+  <rect x="772" y="15" width="164" height="26" rx="13" fill="#132A1E" stroke="#2EA043" stroke-width="1"/>
+  <circle cx="789" cy="28" r="3.5" fill="#3FB950"/>
+  <text x="800" y="32" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#56D364">ZERO CLOUD UPLOAD</text>
+
+  <!-- LEFT CARD: Raw Local File -->
+  <rect x="24" y="76" width="292" height="268" rx="10" fill="#161B22" stroke="#F85149" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="25" y1="112" x2="315" y2="112" stroke="#21262D" stroke-width="1"/>
+  <text x="40" y="99" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#E6EDF3">.env.prod</text>
+  <rect x="212" y="84" width="90" height="20" rx="10" fill="#3B1A1E" stroke="#F85149" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="257" y="98" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#FF7B72">RAW SECRETS</text>
+
+  <!-- Left Card Code -->
+  <text x="40" y="135" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6E7681"># Local production config</text>
+
+  <text x="40" y="160" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#79C0FF">OPENAI_API_KEY=</text>
+  <rect x="38" y="167" width="264" height="22" rx="4" fill="#3B1A1E" stroke="#F85149" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="46" y="182" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#FFA198">sk-proj-9fK2mN8pQ4rS7tU1vW3xY</text>
+
+  <text x="40" y="212" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#79C0FF">DATABASE_URL=</text>
+  <rect x="38" y="219" width="264" height="22" rx="4" fill="#3B1A1E" stroke="#F85149" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="46" y="234" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#FFA198">postgres://admin:S3cr3t@db:5432/app</text>
+
+  <text x="40" y="264" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#79C0FF">OWNER_EMAIL=</text>
+  <rect x="38" y="271" width="132" height="22" rx="4" fill="#3B1A1E" stroke="#F85149" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="46" y="286" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#FFA198">alice@corp.com</text>
+
+  <text x="40" y="325" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#FF7B72">Never enters LLM prompts or logs</text>
+
+  <!-- ARROW 1 -->
+  <line x1="322" y1="210" x2="349" y2="210" stroke="#58A6FF" stroke-width="2" marker-end="url(#arrowBlue)"/>
+
+  <!-- CENTER CARD: Local Vault -->
+  <rect x="356" y="76" width="248" height="268" rx="10" fill="url(#vaultGrad)" stroke="#388BFD" stroke-width="1.2"/>
+  <line x1="357" y1="112" x2="603" y2="112" stroke="#1F3A5F" stroke-width="1"/>
+  <!-- Lock icon -->
+  <rect x="373" y="92" width="12" height="10" rx="2" fill="none" stroke="#58A6FF" stroke-width="1.5"/>
+  <path d="M 376 92 V 89 A 3 3 0 0 1 382 89 V 92" fill="none" stroke="#58A6FF" stroke-width="1.5"/>
+  <text x="393" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#79C0FF">Local Vault (In-Memory)</text>
+
+  <text x="480" y="131" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#8B949E">Reversible 1:1 session mapping</text>
+
+  <!-- Mapping Row 1 -->
+  <rect x="370" y="143" width="220" height="44" rx="6" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+  <text x="380" y="160" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#FF7B72">sk-proj-9fK2mN8p...</text>
+  <text x="380" y="177" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#56D364">&#8644;  [OPENAI_KEY_1]</text>
+
+  <!-- Mapping Row 2 -->
+  <rect x="370" y="195" width="220" height="44" rx="6" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+  <text x="380" y="212" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#FF7B72">postgres://admin:...</text>
+  <text x="380" y="229" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#56D364">&#8644;  [DB_URL_1]</text>
+
+  <!-- Mapping Row 3 -->
+  <rect x="370" y="247" width="220" height="44" rx="6" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+  <text x="380" y="264" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" fill="#FF7B72">alice@corp.com</text>
+  <text x="380" y="281" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#56D364">&#8644;  [EMAIL_1]</text>
+
+  <!-- Vault Footer Pill -->
+  <rect x="370" y="304" width="220" height="26" rx="13" fill="#132A1E" stroke="#2EA043" stroke-opacity="0.8" stroke-width="1"/>
+  <text x="480" y="321" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#56D364">stdio RAM only · clear_vault()</text>
+
+  <!-- ARROW 2 -->
+  <line x1="610" y1="210" x2="637" y2="210" stroke="#3FB950" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- RIGHT CARD: Safe LLM Context -->
+  <rect x="644" y="76" width="292" height="268" rx="10" fill="#161B22" stroke="#2EA043" stroke-opacity="0.65" stroke-width="1"/>
+  <line x1="645" y1="112" x2="935" y2="112" stroke="#21262D" stroke-width="1"/>
+  <text x="660" y="99" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#E6EDF3">LLM Prompt Context</text>
+  <rect x="852" y="84" width="70" height="20" rx="10" fill="#132A1E" stroke="#2EA043" stroke-width="1"/>
+  <text x="887" y="98" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#56D364">SAFE</text>
+
+  <!-- Right Card Code -->
+  <text x="660" y="135" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#6E7681"># What Claude / Cursor sees</text>
+
+  <text x="660" y="160" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#79C0FF">OPENAI_API_KEY=</text>
+  <rect x="658" y="167" width="128" height="22" rx="4" fill="#132A1E" stroke="#2EA043" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="666" y="182" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#56D364">[OPENAI_KEY_1]</text>
+
+  <text x="660" y="212" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#79C0FF">DATABASE_URL=</text>
+  <rect x="658" y="219" width="96" height="22" rx="4" fill="#132A1E" stroke="#2EA043" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="666" y="234" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#56D364">[DB_URL_1]</text>
+
+  <text x="660" y="264" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#79C0FF">OWNER_EMAIL=</text>
+  <rect x="658" y="271" width="90" height="22" rx="4" fill="#132A1E" stroke="#2EA043" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="666" y="286" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#56D364">[EMAIL_1]</text>
+
+  <text x="660" y="325" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#56D364">Stable tokens keep full AI context</text>
+
+  <!-- BOTTOM STRIP: Restored Cleanly to Disk -->
+  <rect x="24" y="362" width="912" height="74" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+
+  <!-- Step 1 -->
+  <rect x="40" y="376" width="134" height="22" rx="5" fill="#21262D"/>
+  <text x="107" y="391" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#E6EDF3">1. AI Edits Safely</text>
+  <text x="40" y="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8B949E">Refactors config with placeholders</text>
+
+  <!-- Connector 1->2 -->
+  <line x1="292" y1="399" x2="328" y2="399" stroke="#58A6FF" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <!-- Step 2 -->
+  <rect x="342" y="376" width="194" height="22" rx="5" fill="#132238" stroke="#388BFD" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="439" y="391" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#79C0FF">2. restore_text(output_path)</text>
+  <text x="342" y="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#8B949E">Local vault swaps placeholders back</text>
+
+  <!-- Connector 2->3 -->
+  <line x1="600" y1="399" x2="636" y2="399" stroke="#3FB950" stroke-width="1.6" marker-end="url(#arrowGreen)"/>
+
+  <!-- Step 3 -->
+  <rect x="650" y="376" width="212" height="22" rx="5" fill="#132A1E" stroke="#2EA043" stroke-opacity="0.8" stroke-width="1"/>
+  <text x="756" y="391" text-anchor="middle" font-family="'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#56D364">3. Restored to .env.prod.new</text>
+  <text x="650" y="420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#7EE787">Written straight to disk — never in chat</text>
+</svg>

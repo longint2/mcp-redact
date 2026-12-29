@@ -2,15 +2,17 @@
   "name": "mcp-redact",
   "version": "0.1.0",
   "description": "Local zero-upload MCP server for reversible PII & secret redaction before sending text or files to AI agents.",
+  "mcpName": "io.github.longint2/mcp-redact",
   "type": "module",
   "main": "src/index.js",
   "bin": {
-    "mcp-redact": "./src/index.js"
+    "mcp-redact": "src/index.js"
   },
   "files": [
     "src",
     "SKILL.md",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "start": "node src/index.js",
@@ -33,11 +35,14 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/longint2/mcp-redact.git"
+    "url": "git+https://github.com/longint2/mcp-redact.git"
   },
   "homepage": "https://github.com/longint2/mcp-redact#readme",
   "bugs": {
     "url": "https://github.com/longint2/mcp-redact/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "engines": {
     "node": ">=18.0.0"

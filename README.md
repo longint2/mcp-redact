@@ -1,8 +1,15 @@
 # mcp-redact
 
+[![CI](https://github.com/longint2/mcp-redact/actions/workflows/ci.yml/badge.svg)](https://github.com/longint2/mcp-redact/actions/workflows/ci.yml)
+![Node](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![MCP Compatible](https://img.shields.io/badge/MCP-Compatible-7c3aed)
+
 **Local, zero-upload MCP server for reversible PII & secret redaction.**
 
 Keep API keys, private keys, database credentials, emails, phone numbers, and ID cards out of LLM prompts — while still letting AI agents read, debug, and edit your files with consistent placeholders (`[EMAIL_1]`, `[OPENAI_KEY_1]`) and restore them directly to disk.
+
+![mcp-redact local vault redaction and restore workflow](docs/preview.svg)
 
 ---
 
@@ -11,7 +18,7 @@ Keep API keys, private keys, database credentials, emails, phone numbers, and ID
 - **100% Local & Zero-Upload**: Runs strictly over `stdio` in local memory. No cloud API, no telemetry.
 - **Reversible Vault**: The same secret always maps to the same placeholder (`[DB_URL_1]`) within a session, so AI understands context relationships and can write restored files straight back to disk without raw secrets ever entering chat.
 - **Global + China PII Ready**: Covers OpenAI/Anthropic/AWS/GitHub/Stripe/Slack/Google keys, PEM private keys, JWTs, DB URLs, emails, US SSN/phone, Chinese mobile/ID card, Luhn-validated credit cards, and non-local IPv4.
-- **Zero-Config Install**: One line via `npx -y mcp-redact`.
+- **Zero-Config Install**: Run directly via `npx -y github:longint2/mcp-redact` with no build step.
 
 ---
 
@@ -24,15 +31,23 @@ Add to your **Claude Desktop**, **Cursor**, **Windsurf**, or **Antigravity** MCP
   "mcpServers": {
     "mcp-redact": {
       "command": "npx",
-      "args": ["-y", "mcp-redact"]
+      "args": ["-y", "github:longint2/mcp-redact"]
     }
   }
 }
 ```
 
-Or run locally:
+Or add directly in **Claude Code**:
 
 ```bash
+claude mcp add mcp-redact -- npx -y github:longint2/mcp-redact
+```
+
+Or run locally from source:
+
+```bash
+git clone https://github.com/longint2/mcp-redact.git
+cd mcp-redact
 npm install
 npm test
 ```
@@ -62,4 +77,4 @@ npm test
 
 ## License
 
-MIT
+[MIT](LICENSE)

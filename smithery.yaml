@@ -6,5 +6,5 @@ startCommand:
   commandFunction: |-
     () => ({
       command: "npx",
-      args: ["-y", "mcp-redact"]
+      args: ["-y", "github:longint2/mcp-redact"]
     })
